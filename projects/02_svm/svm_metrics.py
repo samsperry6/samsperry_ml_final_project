@@ -38,3 +38,18 @@ def bootstrap_difference(scores_a, scores_b, y, t_a, t_b, n_boot=200, seed=0):
         tss_b = tss_at_threshold(scores_b[rows], y[rows], t_b)
         differences.append(tss_b - tss_a)
     return np.array(differences)
+
+
+def report_at_threshold(name, scores, y, t):
+    """Print how many rows get flagged, flares caught, recall, false alarm rate and TSS."""
+    y = np.array(y)
+    flagged = scores > t
+    tp = np.sum(flagged & (y == 1))
+    fp = np.sum(flagged & (y == 0))
+    recall = tp / np.sum(y == 1)
+    false_alarm_rate = fp / np.sum(y == 0)
+    print(name, "- rows flagged:", flagged.sum(),
+          "- flares caught:", tp, "of", np.sum(y == 1),
+          "- recall:", round(recall, 3),
+          "- false alarm rate:", round(false_alarm_rate, 3),
+          "- TSS:", round(recall - false_alarm_rate, 3))
