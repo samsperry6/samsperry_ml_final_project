@@ -1,7 +1,5 @@
 import numpy as np
 
-
-
 def compare_rankings(scores_a, scores_b, y, k):
     """Look at each model's k highest-scoring rows. Returns (overlap, flares in A's top k, flares in B's top k)."""
     y = np.array(y)
